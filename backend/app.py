@@ -117,12 +117,21 @@ def api_insights():
 @app.route('/api/all', methods=['GET'])
 def api_all():
     """Get all data at once."""
+    def get_or_create_data(filename, fetcher):
+        cached_data = load_data(filename)
+        if cached_data:
+            return cached_data
+
+        data = {'items': fetcher()}
+        save_data(data, filename)
+        return data
+
     return jsonify({
-        'news': load_data('news.json'),
-        'tweets': load_data('tweets.json'),
-        'youtube': load_data('youtube.json'),
-        'reddit': load_data('reddit.json'),
-        'insights': load_data('insights.json')
+        'news': get_or_create_data('news.json', get_news),
+        'tweets': get_or_create_data('tweets.json', get_tweets),
+        'youtube': get_or_create_data('youtube.json', get_youtube_videos),
+        'reddit': get_or_create_data('reddit.json', get_reddit_posts),
+        'insights': get_or_create_data('insights.json', get_llm_insights)
     })
 
 if __name__ == '__main__':
