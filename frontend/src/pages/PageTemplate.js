@@ -21,6 +21,7 @@ function PageTemplate({
   loading,                // Boolean loading state
   error,                  // Error state (null if no error)
   ItemComponent,          // React component to render each item
+  itemPropName,           // Prop name expected by ItemComponent
   lastUpdated,            // Last updated timestamp
   renderFilters,          // Optional function to render filter controls
   emptyMessage = 'No items found',  // Message when no items are available
@@ -90,7 +91,7 @@ function PageTemplate({
               {...gridItemProps} 
               key={item.id || item.url || index}
             >
-              <ItemComponent {...{[ItemComponent.name.charAt(0).toLowerCase() + ItemComponent.name.slice(1).replace(/Card$/, '')]: item}} />
+              <ItemComponent {...{[itemPropName || ItemComponent.name.charAt(0).toLowerCase() + ItemComponent.name.slice(1).replace(/Card$/, '')]: item}} />
             </Grid>
           ))}
         </Grid>
