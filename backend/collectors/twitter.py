@@ -95,7 +95,7 @@ def get_mock_tweets():
         },
         {
             'id': '3',
-            'text': 'Tesla's AI Day showed amazing progress in autonomous driving technology. The future is coming faster than you think.',
+            'text': "Tesla's AI Day showed amazing progress in autonomous driving technology. The future is coming faster than you think.",
             'user': 'TeslaMotors',
             'name': 'Tesla',
             'profile_image': 'https://placehold.co/50x50?text=Tesla',
